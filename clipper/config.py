@@ -32,3 +32,16 @@ def load_config(path: str | None = None, overrides: dict | None = None) -> dict:
         cfg.update({k: v for k, v in data.items() if v is not None})
     cfg.update({k: v for k, v in (overrides or {}).items() if v is not None})
     return cfg
+
+def load_env(path=".env"):
+    import os
+    from pathlib import Path
+    p = Path(path)
+    if not p.exists():
+        return
+    for line in p.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            k, v = line.split("=", 1)
+            if v.strip():
+                os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
