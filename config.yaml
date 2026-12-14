@@ -1,0 +1,11 @@
+# Any value here can be overridden by a CLI flag. Remove a line to use the built-in default.
+device: auto          # auto | cpu | cuda
+# model: base         # tiny|base|small|medium|large-v3 (default: base on CPU, small on CUDA)
+llm: gemini           # gemini | groq | ollama
+method: llm           # llm | heuristic
+reframe: face         # face | center
+captions: highlight   # highlight | plain | none
+language: auto        # auto | en | ur
+n: 5
+min_len: 30
+max_len: 60

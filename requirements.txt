@@ -1,0 +1,9 @@
+faster-whisper
+yt-dlp
+opencv-python-headless
+mediapipe
+numpy
+requests
+pyyaml
+gradio
+pytest
